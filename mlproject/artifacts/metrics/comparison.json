@@ -1,0 +1,54 @@
+{
+  "demand": {
+    "random_forest": {
+      "rmse": 1.659,
+      "mae": 1.312,
+      "r2": 0.961,
+      "mape": 3.71
+    },
+    "xgboost": {
+      "rmse": 1.304,
+      "mae": 0.997,
+      "r2": 0.976,
+      "mape": 2.82
+    },
+    "lstm": {
+      "rmse": 9.81,
+      "mae": 8.662,
+      "r2": -0.367,
+      "mape": 27.18
+    }
+  },
+  "soh": {
+    "random_forest": {
+      "rmse": 4.384,
+      "mae": 3.739,
+      "r2": -2.58,
+      "mape": 4.83
+    },
+    "xgboost": {
+      "rmse": 4.307,
+      "mae": 3.653,
+      "r2": -2.455,
+      "mape": 4.73
+    },
+    "svr": {
+      "rmse": 3.906,
+      "mae": 3.256,
+      "r2": -1.842,
+      "mape": 4.22
+    }
+  },
+  "anomaly": {
+    "isolation_forest": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "one_class_svm": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  }
+}

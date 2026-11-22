@@ -1,0 +1,5 @@
+{
+  "model_name": "anomaly_ocsvm",
+  "version": "v1",
+  "artifact_path": "artifacts/models\\anomaly_ocsvm_v1.joblib"
+}

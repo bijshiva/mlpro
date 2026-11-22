@@ -1,0 +1,5 @@
+{
+  "model_name": "demand_rf",
+  "version": "v1",
+  "artifact_path": "artifacts/models\\demand_rf_v1.joblib"
+}

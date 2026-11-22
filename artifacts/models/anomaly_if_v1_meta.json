@@ -1,0 +1,5 @@
+{
+  "model_name": "anomaly_if",
+  "version": "v1",
+  "artifact_path": "artifacts/models\\anomaly_if_v1.joblib"
+}

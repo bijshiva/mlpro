@@ -1,0 +1,5 @@
+{
+  "model_name": "soh_xgb",
+  "version": "v1",
+  "artifact_path": "artifacts/models\\soh_xgb_v1.joblib"
+}

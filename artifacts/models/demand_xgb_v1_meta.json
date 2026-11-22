@@ -1,0 +1,5 @@
+{
+  "model_name": "demand_xgb",
+  "version": "v1",
+  "artifact_path": "artifacts/models\\demand_xgb_v1.joblib"
+}

@@ -1,0 +1,5 @@
+{
+  "model_name": "soh_svr",
+  "version": "v1",
+  "artifact_path": "artifacts/models\\soh_svr_v1.joblib"
+}

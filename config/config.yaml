@@ -1,0 +1,75 @@
+# VoltMind Global System Configuration
+
+project:
+  name: "VoltMind"
+  version: "1.0.0"
+  random_seed: 42
+
+paths:
+  raw_data_nasa: "data/raw/nasa_battery"
+  raw_data_calce: "data/raw/calce"
+  raw_data_ev: "data/raw/ev_charging"
+  processed_dir: "data/processed"
+  artifacts_dir: "artifacts"
+  models_dir: "artifacts/models"
+  scalers_dir: "artifacts/scalers"
+  metrics_dir: "artifacts/metrics"
+  plots_dir: "artifacts/plots"
+
+demand_module:
+  target_col: "kwh_demand"
+  lag_hours: [1, 2, 3, 6, 12, 24]
+  rolling_windows: [3, 6, 24]
+  test_size: 0.2
+  models:
+    random_forest:
+      n_estimators: 100
+      max_depth: 12
+      random_state: 42
+    xgboost:
+      n_estimators: 120
+      learning_rate: 0.08
+      max_depth: 6
+      random_state: 42
+    lstm:
+      sequence_length: 24
+      epochs: 30
+      batch_size: 32
+      units: 64
+
+soh_module:
+  nominal_capacity_ah: 2.0
+  eol_threshold_percent: 80.0
+  test_size: 0.25
+  models:
+    random_forest:
+      n_estimators: 150
+      max_depth: 10
+      random_state: 42
+    xgboost:
+      n_estimators: 100
+      learning_rate: 0.05
+      max_depth: 5
+      random_state: 42
+    svr:
+      kernel: "rbf"
+      C: 10.0
+      gamma: "scale"
+
+anomaly_module:
+  contamination: 0.05
+  models:
+    isolation_forest:
+      n_estimators: 100
+      contamination: 0.05
+      random_state: 42
+    one_class_svm:
+      kernel: "rbf"
+      nu: 0.05
+      gamma: "auto"
+
+api:
+  host: "0.0.0.0"
+  port: 5000
+  debug: true
+  database_uri: "sqlite:///voltmind.db"

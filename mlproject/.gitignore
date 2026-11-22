@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Data & Large Artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*.parquet
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+
+# Model weights and artifacts
+artifacts/models/*.joblib
+artifacts/models/*.keras
+artifacts/scalers/*.pkl
+artifacts/plots/*.png
+!artifacts/metrics/*.json
+
+# Database
+*.sqlite
+*.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

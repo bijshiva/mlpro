@@ -1,0 +1,5 @@
+{
+  "model_name": "demand_lstm",
+  "version": "v1",
+  "artifact_path": "artifacts/models\\demand_lstm_v1.joblib"
+}
