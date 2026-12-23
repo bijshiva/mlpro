@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, ChevronRight, PanelLeftOpen } from 'lucide-react';
+import React, { useState, useEffect, Component } from 'react';
+import { Menu, ChevronRight, PanelLeftOpen, AlertTriangle, RefreshCw } from 'lucide-react';
 import Sidebar from './components/Sidebar';
 import Dashboard from './pages/Dashboard';
 import ChargingAnalytics from './pages/ChargingAnalytics';
@@ -8,6 +8,49 @@ import AnomalyMonitor from './pages/AnomalyMonitor';
 import ModelCompare from './pages/ModelCompare';
 import Simulator from './pages/Simulator';
 
+class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error, errorInfo) {
+    console.error('Uncaught application error:', error, errorInfo);
+  }
+
+  handleReset = () => {
+    this.setState({ hasError: false, error: null });
+  };
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="error-boundary-fallback" role="alert" style={{ padding: '2rem', textAlign: 'center' }}>
+          <AlertTriangle size={40} style={{ marginBottom: '1rem', color: '#ef4444' }} />
+          <h2>Something went wrong</h2>
+          <p style={{ margin: '0.5rem 0 1.5rem', opacity: 0.8 }}>
+            {this.state.error?.message || 'An unexpected error occurred while rendering this view.'}
+          </p>
+          <button
+            type="button"
+            onClick={this.handleReset}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem 1rem', cursor: 'pointer' }}
+          >
+            <RefreshCw size={16} />
+            Try Again
+          </button>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState('dashboard');
 
@@ -15,7 +58,8 @@ export default function App() {
   const [isCollapsed, setIsCollapsed] = useState(() => {
     try {
       return localStorage.getItem('voltmind_sidebar_collapsed') === 'true';
-    } catch {
+    } catch (err) {
+      console.error('Failed to read sidebar state from localStorage:', err);
       return false;
     }
   });
@@ -27,7 +71,9 @@ export default function App() {
   useEffect(() => {
     try {
       localStorage.setItem('voltmind_sidebar_collapsed', String(isCollapsed));
-    } catch {}
+    } catch (err) {
+      console.error('Failed to save sidebar state to localStorage:', err);
+    }
   }, [isCollapsed]);
 
   // Global Keyboard Shortcuts (Esc to close, Ctrl+B / Cmd+B to toggle)
@@ -64,13 +110,30 @@ export default function App() {
     anomaly: 'Anomaly Monitor',
     compare: 'Model Comparison',
     simulator: 'Live Simulator'
-  };
-
-  const handleToggle = () => {
+  };  const handleToggle = () => {
     if (window.innerWidth <= 768) {
       setIsMobileOpen(!isMobileOpen);
     } else {
       setIsCollapsed(!isCollapsed);
+    }
+  };
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'dashboard':
+        return <Dashboard />;
+      case 'analytics':
+        return <ChargingAnalytics />;
+      case 'battery':
+        return <BatteryHealth />;
+      case 'anomaly':
+        return <AnomalyMonitor />;
+      case 'compare':
+        return <ModelCompare />;
+      case 'simulator':
+        return <Simulator />;
+      default:
+        return <Dashboard />;
     }
   };
 
@@ -150,12 +213,9 @@ export default function App() {
 
         {/* Active Page View Container */}
         <div className="page-body">
-          {currentPage === 'dashboard' && <Dashboard />}
-          {currentPage === 'analytics' && <ChargingAnalytics />}
-          {currentPage === 'battery' && <BatteryHealth />}
-          {currentPage === 'anomaly' && <AnomalyMonitor />}
-          {currentPage === 'compare' && <ModelCompare />}
-          {currentPage === 'simulator' && <Simulator />}
+          <ErrorBoundary key={currentPage}>
+            {renderPage()}
+          </ErrorBoundary>
         </div>
       </main>
     </div>
