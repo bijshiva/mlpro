@@ -8,6 +8,9 @@ import AnomalyMonitor from './pages/AnomalyMonitor';
 import ModelCompare from './pages/ModelCompare';
 import Simulator from './pages/Simulator';
 
+/**
+ * ErrorBoundary component to catch and handle unhandled rendering errors.
+ */
 class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
@@ -51,6 +54,9 @@ class ErrorBoundary extends Component {
   }
 }
 
+/**
+ * Main App component containing the layout, navigation state, and page routing.
+ */
 export default function App() {
   const [currentPage, setCurrentPage] = useState('dashboard');
 
